@@ -12,11 +12,11 @@ Rocky 10.x
 
 ### keyboard
 
-- 한국어(kr)
+- `한국어(kr)` 선택
 
 - `한국어`와 `한국어(101/104키 호환)` 차이:
-  - 한국어 키보드는 106키, 한/영, 한자 키 지원
-  - 한국어(101/104)는 미국표준키보드(한/영, 한자 키 없음)에서 Shift+Space로 한/영 변환 지원
+  - `한국어` 키보드는 106키, 미국표준키보드(101/104키)에 추가로 한/영, 한자 2개의 추가 키 지원
+  - `한국어(101/104키 호환)`는 미국표준키보드(한/영, 한자 키 없음)에서 Shift+Space로 한/영 변환 지원하는 방식
 
 ### 시스템 언어
 
@@ -289,29 +289,46 @@ dnf upgrade -y --nobest
 dnf groupinstall -y 'Development Tools'
 
 # 기타 기본 유틸리티
-dnf install -y --allowerasing open-vm-tools zsh git vim btop java-25-openjdk maven nodejs-npm
+dnf install -y --allowerasing open-vm-tools zsh git vim btop bat  fd-find ripgrep fzf java-25-openjdk maven nodejs-npm
 ```
 
 ### LOCALE 변경
 
-#### systemd
+#### locale 변경 - 시스템 대표 언어 변경
 
 ```bash
-yum list installed | grep -i langpack
-yum install -y langpacks-ko
+# 현재 시스템에 설치된 로케일(Locale) 목록 확인
 localectl list-locales
+
+# 현재 설정된 로케일(Locale)을 확인
+localectl status
+
+# 로케일을 영어(en_US.UTF-8)로 설정
+sudo localectl set-locale LANG=en_US.UTF-8
+sudo reboot
+
+# 로케일을 한글(ko_KR.utf8)로 설정
 sudo localectl set-locale ko_KR.utf8
-# default = en_US.utf8
-# re-login
+sudo reboot
+
+# 적용 확인
+locale
+date
 ```
 
-#### non-systemd
+#### langpack 설치 (locale이 없는 경우)
 
 ```bash
-yum list installed | grep -i langpack
-yum install -y langpacks-ko
-locale -a
-sudo update-locale LANG=ko_KR.utf8
+dnf list installed | grep -i langpack
+localectl list-locales
+
+# 한글 langpack 설치
+sudo dnf install -y langpacks-ko
+
+# 영어 langpack 설치
+sudo dnf install -y glibc-langpack-en
+
+sudo localectl set-locale ko_KR.utf8
 # default = en_US.utf8
 # re-login
 ```
@@ -378,15 +395,15 @@ rhel 계열은 기본적으로 podman을 사용한다. 꼭 필요한 경우에�
 
 ```bash
 sudo dnf remove docker \
-docker-client \
-docker-client-latest \
-docker-common \
-docker-latest \
-docker-latest-logrotate \
-docker-logrotate \
-docker-selinux \
-docker-engine-selinux \
-docker-engine
+  docker-client \
+  docker-client-latest \
+  docker-common \
+  docker-latest \
+  docker-latest-logrotate \
+  docker-logrotate \
+  docker-selinux \
+  docker-engine-selinux \
+  docker-engine
 ```
 
 #### 최신 버전 설치

@@ -104,7 +104,7 @@ Claude CLI는 내장된 claude mcp 명령어를 사용해 복잡한 파일 편�
 PowerShell에 아래 명령어를 복사하여 입력하세요:
 
 ```pwsh
-# asdfkasdf
+# claude에 mcp 등록 명령어: mcp add <mcp-name> <launch-command>
 claude mcp add mcp-atlassian uvx mcp-atlassian
 ```
 

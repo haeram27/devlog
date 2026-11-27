@@ -11,7 +11,7 @@ diff -u old.txt new.txt > my_patch.patch
 # 패치 적용: my_patch.patch 를 이용하여 old.txt를 new.txt와 같게 수정함
 patch old.txt < my_patch.patch
 
-# -R 옵션을 사용하면 적용했던 패치를 다시 되돌림
+# -R: 적용했던 패치를 다시 되돌림 (patch의 old/new를 reverse 하여 적용)
 patch -R old.txt < my_patch.patch
 ```
 
