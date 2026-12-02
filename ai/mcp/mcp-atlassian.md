@@ -26,7 +26,6 @@ mcp 방식은 API 사용에 필요한 많은 scheme가 AI 컨텍스트에 로딩
 | Confluence 편집 정밀도 | 에디터 수정 시 마크업이 깨지거나 변형될 위험 있음 | 손실 없는 마크다운 무결성 유지 (cfxmark 증명 기술 적용) |
 | 동작 방식 | 표준 MCP 통신 규격 서버 | Claude Code / Copilot에 최적화된 경량 CLI/MCP 에이전트 |
 
-
 ## python과 uv 설치
 
 `mcp-atlassian`은 python으로 제작된 프로젝트 이므로 사용하려면, python 실행 환경이 필요하다.

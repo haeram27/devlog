@@ -7,7 +7,9 @@
 ```cmd
 @echo off
 @rem C:\Users\<user-name>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup
-@rem netstat -n | findstr 9999
+@rem netstat -ano | findstr ":<PORT>" | findstr LISTENING
+@rem tasklist /fi "PID eq <PID>"
+@rem Get-CimInstance Win32_Process -Filter "ProcessId=<PID>" | Select Name,CommandLine
 @rem tasklist /fi "IMAGENAME eq ssh.exe"
 @rem taskkill /f /t /im ssh.exe
 
