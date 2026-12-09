@@ -1,13 +1,19 @@
 # ssh - Local Port Forwarding
 
 - ssh를 이용해 port-fowarding 하는것을 ssh 터널링 이라고 함
-- Local port forwarding(-L)는 내 PC에 터널 입구 소켓(bind port)를 여는 기
+- Local port forwarding(-L)는 내 PC에 터널 입구 소켓(bind port)를 여는 기능
 
 ## 사전지식
 
 ### loopback 주소
 
-loopback 주소란 **자기 자신을 가리키는 주소**이고, 그 결과로 **같은 PC(같은 OS) 안에서만 접속할 수 있습니다.**
+loopback 주소란 **OS 범위에서 내부에서만 접속 가능한(Internal Only) 자기 자신을 가리키는(Self-Reference) 주소**이고, 그 결과로 **OS 내부에서만 접속이 가능합니다.**  
+루프백 주소(Loopback Address)는 OS 내부의 가상 인터페이스(lo)를 통해 자기 자신(호스트)에게 되돌아오는 통신용 IP 주소를 의미
+
+- 속성: Internal Only, Self-Reference
+- 주소 대역:
+  - IPv4: `127.0.0.1`이 가장 대표적이며, 실제로는 `127.0.0.0 ~ 127.255.255.255(127.0.0.0/8)` 전체 대역이 루프백 용도로 예약됨
+  - IPv6: `::1` 단 하나의 주소를 사용
 
 #### 왜 외부에서 접속할 수 없나
 

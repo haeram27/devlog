@@ -12,6 +12,31 @@ SAN(Subject Alternative Name)은 TLS/X.509 인증서의 표준 확장 필드다.
 
 즉, SAN는 HTTPS, SMTP, Kafka 등 TLS를 쓰는 서비스 전반에서 공통으로 사용된다.
 
+SANs(Subject Alternative Names)라는 표현은 SAN 항목에 Subject(인증서 주체)의 주소 여러개를 포함할수 있기때문에 복수형으로 나타낸것
+
+- 서버 인증서에 포함된 SANs(Subject Alternative Names) 항목으로써, 인증서 주체(Subject = server)의 address 목록을 값으로 가짐
+- SANs에 포함된 address의 형식은 도메인 이름(DNS)과 IP 주소(IPv4, IPv6) 모두 가능하며, 와일드 카드(*) 표현도 가능
+- 클라이언트는 TLS 핸드셰이크 과정에서 자신이 접속하려던 도메인/IP 주소와 서버가 보낸 인증서의 SANs 목록을 대조하여 연결의 허용 여부를 결정 (이 과정의 연결 허용 여부를 결정하는 주체는 서버가 아니라 클라이언트)
+- >***Self-signed 인증서 발생을 지원해주는 서버 프로그램의 경우 SANs 설정을 하지 않는 경우 인증서 생성 오류가 발생***, 최신 보안 표준(RFC 2818, CA/Browser Forum)과 현대 TLS 클라이언트(브라우저, Go, Java, Python 등)들이 SANs 없는 인증서를 유효하지 않은 것으로 간주하여 거부하기 때문이며 이에따라 서버 인증서 생성시 SANs는 필수(Required)로 강제됨
+
+정확한 동작 원리는 다음과 같습니다.
+
+### 1. 서버의 역할 (SANs 선택 및 전송)
+
+서버는 클라이언트가 보낸 TLS ClientHello 패킷의 SNI(Server Name Indication) 값을 확인합니다.
+
+- SNI(Server Name Indication): 클라이언트가 접속하려는 호스트명(예: https://example.com)을 암호화 전 평문으로 서버에 먼저 알려주는 확장 필드입니다.
+- 인증서 선택: 서버는 한 IP에 여러 인증서가 있을 경우, 이 SNI 값과 일치하는 SANs를 가진 인증서를 골라 클라이언트에게 전송합니다. (단일 인증서만 있다면 그냥 그 인증서를 보냅니다.)
+
+### 2. 클라이언트의 역할 (검증 및 연결 허용/차단)
+
+서버가 보낸 인증서(SANs 포함)를 받은 클라이언트(브라우저, curl, 앱 등)가 실제 연결 허용 여부를 결정합니다.
+
+- 대조 대상: 클라이언트가 연결을 시도할 때 사용한 목적지 호스트명(URL의 도메인) 또는 IP 주소입니다.
+- 검증 과정: 클라이언트는 자신이 접속하려던 주소(예: https://example.com)가 서버 인증서의 SANs 목록(DNS Name 또는 IP Address)에 포함되어 있는지 확인합니다.
+  - 일치할 경우: 신뢰할 수 있는 서버로 판단하고 TLS 연결을 진행합니다.
+  - 불일치할 경우: 중간자 공격(MITM)이나 잘못된 서버 접속으로 간주하고 ERR_CERT_COMMON_NAME_INVALID 같은 보안 경고를 띄우며 연결을 차단합니다.
+
 ## 2) SAN과 ACL(접속 허용)의 차이
 
 SAN은 **인증서의 이름 검증 범위**를 정의하는 값이다.  
