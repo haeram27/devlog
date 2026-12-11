@@ -51,10 +51,10 @@ network:
 - `ens34` - dhcp 사용 설정
   - accept-ra : IPv6 환경에서 RA(Router Advertisement)를 수신할지 여부를 설정하는 옵션
 
-
 ## proxy 설정
 
 ### 1. 터미널 세션에 임시 설정 (현재 세션만)
+
 터미널에서 명령어를 실행할 때만 임시로 사용하려면 export 명령어를 사용합니다.
 
 ```bash
@@ -64,6 +64,7 @@ export http_proxy="http://ID:Password@아이피:포트"
 ```
 
 ### 2. 시스템 전체 프록시 설정 (영구 적용) [4] 
+
 시스템 전체의 환경 변수에 프록시를 등록하려면 /etc/environment 파일을 수정합니다.
 
 ```bash
@@ -75,6 +76,7 @@ $ source /etc/environment # 임시 적용, 재부팅 추천
 ```
 
 ### 3. APT 패키지 매니저 전용 설정
+
 apt는 기본적으로 system proxy(http_proxy 환경변수)를 참조 한다.
 하지만 apt만 별도로 사용해야 하는 프록시가 있다면 다음과 같이 설정이 가능하다.
 
@@ -83,6 +85,7 @@ $ sudo vi /etc/apt/apt.conf.d/95proxy
 Acquire::http::Proxy "http://아이피:포트/";
 Acquire::https::Proxy "http://아이피:포트/";
 ```
+
 설정 후 별도로 시스템 재부팅 등은 필요 없음
 apt는 명령 호출시 마다 이 설정 파일을 참조하여 실행함
 
@@ -94,7 +97,6 @@ sudo update-ca-certificates
 ```
 
 ## ca 인증서와 서버 인증서
-
 
 CA 인증서는 CA 자신의 공개키를 담고 있음
 서버 인증서는 서버용 SSL/TLS 인증서를 말하며 CA 발급함
