@@ -2,7 +2,12 @@
 
 Claude Code CLI(터미널용 명령줄 도구)를 설치
 
+## claude 공식 가이드로 설치하기
+
 [claude 설치 가이드](https://code.claude.com/docs/ko/quickstart)
+
+
+### windows (powershell)
 
 ```ps1
 irm https://claude.ai/install.ps1 | iex
@@ -10,8 +15,6 @@ irm https://claude.ai/install.ps1 | iex
 
 - irm : Invoke-RestMethod, 웹 서버나 REST API에 HTTP 요청을 보내고 응답 데이터를 받아오는 명령어
 - iex : Invoke-Expression, 일반 문자열(텍스트)로 된 PowerShell 명령어를 실제 코드로 인식하여 실행하는 명령어
-
-## winget을 이용한 설치
 
 이 명령은 **Claude Code CLI**(터미널용 명령줄 도구)를 설치합니다. 데스크톱 앱(`Anthropic.Claude`)은 설치되지 않습니다.
 
@@ -48,21 +51,3 @@ notepad install.ps1      # 내용 확인
 위 경로와 동작은 공식 문서를 기준으로 했습니다. 버전에 따라 바뀔 수 있으니 설치 후 `claude doctor`로 확인하세요.
 
 Sources: [Claude Code – Advanced setup](https://code.claude.com/docs/en/setup)
-
-## node를 이용한 설치
-
-```ps1
-# npm을 이용한 claude 설치
-npm install -g @anthropic-ai/claude-code --loglevel verbose
-
-# claude 싫행파일 용량 확인 - length가 0 또는 500이면 비정상 파일
-dir "C:\Users\me\.env\nodejs\24.20.0\node_modules\@anthropic-ai\claude-code\bin\claude.exe"
-
-# 비정상 파일인 경우 - 재설치 (arch 맞는 바이너리)
-cd "C:\Users\me\.env\nodejs\24.20.0\node_modules\@anthropic-ai\claude-code"
-npm install @anthropic-ai/claude-code-win32-x64
-node install.cjs
-
-# claude 버전 확인
-claude --version
-```

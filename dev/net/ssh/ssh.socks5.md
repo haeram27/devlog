@@ -16,14 +16,24 @@
 
 @rem socks5 - socks5h://PROXY_IP:PORT
 @rem proxytest = curl -kvx socks5h://PROXY_IP:PORT https://github.com
-@rem start "" /B ssh -N -D localhost:<local-port> remote.sshd -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=10
-start "" /B ssh -N -D localhost:9999 remote.sshd -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=10
+@rem start "" /B ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=10 -D localhost:<local-port> remote.sshd
+start "" /B ssh -N ^
+-o ExitOnForwardFailure=yes ^
+-o ServerAliveInterval=60 ^
+-o ServerAliveCountMax=10 ^
+-D localhost:9999 ^
+remote.sshd
 
 
 @rem http.fwd.proxy - http://PROXY_IP:PORT
 @rem proxytest = curl -kvx PROXY_IP:PORT https://github.com
-@rem start "" /B ssh -N -L <local-port>>:<squid-host-ip>:<squid-port> remote.sshd -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=10
-start "" /B ssh -N -L 9913:10.101.10.0:34254 remote.sshd -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=10
+@rem start "" /B ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 -o ServerAliveCountMax=10 -L <local-port>>:<squid-host-ip>:<squid-port> remote.sshd
+start "" /B ssh -N ^
+-o ExitOnForwardFailure=yes ^
+-o ServerAliveInterval=60 ^
+-o ServerAliveCountMax=10 ^
+-L 9913:10.101.10.0:34254 ^
+remote.sshd
 ```
 
 ### linux
@@ -51,9 +61,11 @@ start "" /B ssh -N -L 9913:10.101.10.0:34254 remote.sshd -o ExitOnForwardFailure
 #     -o ServerAliveCountMax=10
 # fi
 if ! ss -ltn "( sport = :9913 )" | tail -n +2 | grep -q .; then
-  ssh -fN -L 9913:10.101.10.0:34254 remote.sshd \
+  ssh -fN 
     -o ExitOnForwardFailure=yes \
     -o ServerAliveInterval=60 \
-    -o ServerAliveCountMax=10
+    -o ServerAliveCountMax=10 \
+    -L 9913:10.101.10.0:34254 \
+    remote.sshd \
 fi
 ```

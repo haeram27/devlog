@@ -113,10 +113,12 @@ netstat -ano | findstr ":%LOCAL_PORT% " >nul
 if %errorlevel%==0 goto :eof
 
 @rem start /B를 쓸 때는 ssh -f를 중복 사용하지 않음
-start "" /B ssh -N -D 127.0.0.1:%LOCAL_PORT% %REMOTE_HOST% ^
+start "" /B ssh -N ^
   -o ExitOnForwardFailure=yes ^
   -o ServerAliveInterval=60 ^
-  -o ServerAliveCountMax=10
+  -o ServerAliveCountMax=10 ^
+  -D 127.0.0.1:%LOCAL_PORT% ^
+  %REMOTE_HOST%
 
 @rem proxy test (원격 DNS 포함)
 @rem curl -kvx socks5h://127.0.0.1:%LOCAL_PORT% https://github.com
@@ -130,10 +132,12 @@ REMOTE_HOST=remote.sshd
 
 # 이미 리슨 중이면 생성하지 않음
 if ! ss -ltn "( sport = :${LOCAL_PORT} )" | tail -n +2 | grep -q .; then
-  ssh -fN -D 127.0.0.1:${LOCAL_PORT} "${REMOTE_HOST}" \
+  ssh -fN \
     -o ExitOnForwardFailure=yes \
     -o ServerAliveInterval=60 \
-    -o ServerAliveCountMax=10
+    -o ServerAliveCountMax=10 \
+    -D 127.0.0.1:${LOCAL_PORT} \
+    "${REMOTE_HOST}"
 fi
 
 # proxy test (원격 DNS 포함)
@@ -149,10 +153,11 @@ LOCAL_PORT=1001
 REMOTE_HOST=user@remote.sshd
 
 autossh -M 0 -f -N \
-  -D 127.0.0.1:${LOCAL_PORT} "${REMOTE_HOST}" \
   -o ExitOnForwardFailure=yes \
   -o ServerAliveInterval=60 \
-  -o ServerAliveCountMax=3
+  -o ServerAliveCountMax=10 \
+  -D 127.0.0.1:${LOCAL_PORT} \
+  "${REMOTE_HOST}"
 
 # proxy test (원격 DNS 포함)
 curl -kvx socks5h://127.0.0.1:${LOCAL_PORT} https://github.com

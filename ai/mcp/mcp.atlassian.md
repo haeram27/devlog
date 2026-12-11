@@ -80,6 +80,30 @@ winget install --id=astral-sh.uv -e
 uv --version
 ```
 
+uv 간편 사용법
+
+```pwsh
+# uv 자체 버전 업데이트
+uv self update
+
+# uv 로 설치 가능한 도구 목록
+# 따로 명령어는 없으며 `https://pypi.org/search` 에서 검색
+
+# uv 로 설치한 도구 목록
+uv tool list
+
+# 도구 설치
+uv tool install <tool-name>
+uv tool install <tool-name>@<version>
+
+# 도구 설치 삭제
+uv tool uninstall <tool-name>
+uv tool uninstall <tool-name>@<version>
+
+# 설치한 도구 모두 업그레이드
+uv tool upgrade --all
+```
+
 ## mcp-atlassian 설치
 
 `mcp-atlassian`은 `uv`가 공식 릴리즈된 바이너리를 자동으로 다운로드 하여 설치하므로 인터넷이 연결된 환경이 라면 별도로 소스나 바이너리를 직접 다운로드 할 필요가 없다.

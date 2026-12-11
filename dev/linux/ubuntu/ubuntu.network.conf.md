@@ -69,7 +69,7 @@ export http_proxy="http://ID:Password@아이피:포트"
 $ sudo vi /etc/environment
 http_proxy="http://proxy-ip:port"
 https_proxy="http://proxy-ip:port"
-no_proxy="localhost,127.0.0.1"
+no_proxy="localhost,127.0.0.1,127.0.0.0/8,::1"
 $ source /etc/environment # 임시 적용, 재부팅 추천
 ```
 
