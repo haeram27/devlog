@@ -66,6 +66,6 @@ if ! ss -ltn "( sport = :9913 )" | tail -n +2 | grep -q .; then
     -o ServerAliveInterval=60 \
     -o ServerAliveCountMax=10 \
     -L 9913:10.101.10.0:34254 \
-    remote.sshd \
+    remote.sshd
 fi
 ```
