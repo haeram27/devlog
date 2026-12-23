@@ -35,6 +35,15 @@ RCM으로 진입하여 커스텀 펌웨어(CFW) 부팅하는 것이 목적
     - 파일 및 펌웨어 관리: PC와 USB/FTP로 파일을 주고받거나 펌웨어를 오프라인으로 업데이트하는 도구 (예: DBI, Daybreak, Goldleaf)
     - 에뮬레이터 및 유틸리티: 고전 게임을 돌리는 레트로아크(RetroArch), 기기 온도와 클럭을 조절하는 오버레이 모듈, 커스텀 테마 적용 앱 등
 
+## RCM 로더가 하는일
+
+- RCM 로더는 "payload.bin" 파일을 메모리(IRAM)에 로드 하여 "payload.bin"이 구현된 로직을 수행한다.
+- "payload.bin" 파일은 일반적으로 bootstrap 이라고 할수 있으며, 일반적으로 특정 위치의 설정을 읽고 다음 부팅 프로세스를 호출하는 것을 목적으로 하는 바이너리이다.
+- 결국 "payload.bin"은 다음으로 실행할 펌웨어(프로그램)을 호출하는 로직이 구현된 프로그램이다.
+- payload.bin은 보통 hekate_ctcaer_x.x.x.bin이나 fusee.bin을 이름만 바꾼 것이다.
+  - hekate_ctcaer_x.x.x.bin은 Hekate 부트로더 프로그램을 실행
+  - fusee.bin은 Atmosphere 커스텀 펌웨어(CFW)의 공식 부트로더(페이로드)로, 실행되면 SD 카드 내의 Atmosphere(atmosphere/package3 등)를 불러와 부팅
+
 ## RCM 로더 종류
 
 - TegraRcmGUI (Windows PC): 압축을 푼 뒤 TegraRcmGUI.exe를 실행하고, 최초 1회 드라이버를 설치한 다음 "payload.bin"(부트로더=헤카테)을 불러와 주입하는 방식 사용
